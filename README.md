@@ -20,7 +20,10 @@ Then visit `http://localhost:5173`.
 
 - **Color-sync system** — active shoe / product / swatch recolors the entire UI (accent, glows, CTAs, ambient blobs)
 - **3D hero carousel** — floating sneakers with tilt, auto-rotate, keyboard arrows
-- **Drag-to-orbit** — 360° showcase stage with inertia
+- **Product detail page (modal)** — gallery, sizes, qty, color variants, specs, add to bag
+- **Cart UI** — drawer with qty controls, subtotal, checkout success (persisted in `localStorage`)
+- **Sound design** — Web Audio API whooshes, clicks, cart chimes (toggle in nav)
+- **WebGL shoe** — procedural Three.js sneaker, drag to orbit, scroll to zoom, color-sync materials
 - **Scroll film** — multi-layer experience section with floating product parallax
 - **Horizontal drops** — pinned GSAP track
 - **Custom cursor**, magnetic buttons, loader, particles, marquee bands
@@ -28,7 +31,8 @@ Then visit `http://localhost:5173`.
 
 ## Stack
 
-- HTML / CSS / vanilla JS
+- HTML / CSS / vanilla JS modules (`catalog`, `sound`, `cart`, `product`, `shoe3d`, `app`)
 - [GSAP](https://gsap.com/) + ScrollTrigger
 - [Lenis](https://github.com/darkroomengineering/lenis) smooth scroll
+- [Three.js](https://threejs.org/) r128
 - Google Fonts: Bebas Neue, Syne, Space Grotesk

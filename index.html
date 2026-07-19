@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StrydeSync — Move Beyond Limits</title>
   <meta name="description" content="StrydeSync — premium sneakers, shoes & footwear engineered for motion. Experience color-reactive design." />
+  <meta property="og:title" content="StrydeSync — Move Beyond Limits" />
+  <meta property="og:description" content="StrydeSync — premium sneakers, shoes & footwear engineered for motion. Experience color-reactive design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/pulse_crimson.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ff2d55" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff2d55%22/><text x=%2250%22 y=%2275%22 font-size=%2275%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>S</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -57,10 +64,20 @@
       <a href="#drops" data-magnetic>Drops</a>
       <a href="#story" data-magnetic>Story</a>
     </nav>
-    <button class="nav-cta" data-magnetic data-cursor="SHOP">
-      <span>Shop Now</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
-    </button>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="soundToggle" data-magnetic data-cursor="SOUND" aria-label="Toggle sound" title="Sound (off)">
+        <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" hidden><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+        <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button class="nav-icon-btn cart-btn" id="cartOpen" data-magnetic data-cursor="BAG" aria-label="Open cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="nav-cta" id="navShop" data-magnetic data-cursor="SHOP">
+        <span>Shop Now</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
     <button class="nav-burger" id="navBurger" aria-label="Menu">
       <span></span><span></span>
     </button>
@@ -107,25 +124,25 @@
       <!-- 3D Shoe Stage -->
       <div class="hero-stage" id="heroStage">
         <div class="stage-orbit" id="stageOrbit">
-          <div class="shoe-card active" data-index="0" data-color="#ff2d55" data-name="Pulse Crimson" data-price="$189">
+          <div class="shoe-card active" data-index="0" data-id="pulse-crimson" data-color="#ff2d55" data-name="Pulse Crimson" data-price="$189" data-cursor="VIEW">
             <div class="shoe-glow"></div>
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80" alt="Pulse Crimson sneakers" draggable="false" />
+            <img src="assets/pulse_crimson.png" alt="Pulse Crimson sneakers" draggable="false" />
           </div>
-          <div class="shoe-card" data-index="1" data-color="#00d4ff" data-name="Aero Cyan" data-price="$210">
+          <div class="shoe-card" data-index="1" data-id="aero-cyan" data-color="#00d4ff" data-name="Aero Cyan" data-price="$210" data-cursor="VIEW">
             <div class="shoe-glow"></div>
-            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=900&q=80" alt="Aero Cyan sneakers" draggable="false" />
+            <img src="assets/aero_cyan.png" alt="Aero Cyan sneakers" draggable="false" />
           </div>
-          <div class="shoe-card" data-index="2" data-color="#a855f7" data-name="Void Violet" data-price="$199">
+          <div class="shoe-card" data-index="2" data-id="void-violet" data-color="#a855f7" data-name="Void Violet" data-price="$199" data-cursor="VIEW">
             <div class="shoe-glow"></div>
-            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900&q=80" alt="Void Violet sneakers" draggable="false" />
+            <img src="assets/void_violet.png" alt="Void Violet sneakers" draggable="false" />
           </div>
-          <div class="shoe-card" data-index="3" data-color="#22c55e" data-name="Forest Flux" data-price="$175">
+          <div class="shoe-card" data-index="3" data-id="forest-flux" data-color="#22c55e" data-name="Forest Flux" data-price="$175" data-cursor="VIEW">
             <div class="shoe-glow"></div>
-            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900&q=80" alt="Forest Flux sneakers" draggable="false" />
+            <img src="assets/forest_flux.png" alt="Forest Flux sneakers" draggable="false" />
           </div>
-          <div class="shoe-card" data-index="4" data-color="#f59e0b" data-name="Solar Gold" data-price="$225">
+          <div class="shoe-card" data-index="4" data-id="solar-gold" data-color="#f59e0b" data-name="Solar Gold" data-price="$225" data-cursor="VIEW">
             <div class="shoe-glow"></div>
-            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80" alt="Solar Gold sneakers" draggable="false" />
+            <img src="assets/solar_gold.png" alt="Solar Gold sneakers" draggable="false" />
           </div>
         </div>
 
@@ -199,99 +216,7 @@
       </div>
 
       <div class="collection-grid" id="collectionGrid">
-        <!-- cards injected / static for reliability -->
-        <article class="product-card" data-color="#ff2d55" data-cursor="VIEW">
-          <div class="product-visual">
-            <div class="product-glow"></div>
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=80" alt="Pulse Crimson" />
-            <div class="product-badge">HOT</div>
-          </div>
-          <div class="product-info">
-            <h3>Pulse Crimson</h3>
-            <p>Performance Runner</p>
-            <div class="product-footer">
-              <span class="price">$189</span>
-              <button class="add-btn" data-magnetic>+</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card" data-color="#00d4ff" data-cursor="VIEW">
-          <div class="product-visual">
-            <div class="product-glow"></div>
-            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=700&q=80" alt="Aero Cyan" />
-          </div>
-          <div class="product-info">
-            <h3>Aero Cyan</h3>
-            <p>Street Kinetic</p>
-            <div class="product-footer">
-              <span class="price">$210</span>
-              <button class="add-btn" data-magnetic>+</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card tall" data-color="#a855f7" data-cursor="VIEW">
-          <div class="product-visual">
-            <div class="product-glow"></div>
-            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=700&q=80" alt="Void Violet" />
-            <div class="product-badge new">NEW</div>
-          </div>
-          <div class="product-info">
-            <h3>Void Violet</h3>
-            <p>Limited Edition</p>
-            <div class="product-footer">
-              <span class="price">$199</span>
-              <button class="add-btn" data-magnetic>+</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card" data-color="#22c55e" data-cursor="VIEW">
-          <div class="product-visual">
-            <div class="product-glow"></div>
-            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700&q=80" alt="Forest Flux" />
-          </div>
-          <div class="product-info">
-            <h3>Forest Flux</h3>
-            <p>Trail Sync</p>
-            <div class="product-footer">
-              <span class="price">$175</span>
-              <button class="add-btn" data-magnetic>+</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card" data-color="#f59e0b" data-cursor="VIEW">
-          <div class="product-visual">
-            <div class="product-glow"></div>
-            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=700&q=80" alt="Solar Gold" />
-          </div>
-          <div class="product-info">
-            <h3>Solar Gold</h3>
-            <p>Lifestyle Pro</p>
-            <div class="product-footer">
-              <span class="price">$225</span>
-              <button class="add-btn" data-magnetic>+</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card" data-color="#ec4899" data-cursor="VIEW">
-          <div class="product-visual">
-            <div class="product-glow"></div>
-            <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=700&q=80" alt="Neon Blaze" />
-            <div class="product-badge">RARE</div>
-          </div>
-          <div class="product-info">
-            <h3>Neon Blaze</h3>
-            <p>Court Elite</p>
-            <div class="product-footer">
-              <span class="price">$245</span>
-              <button class="add-btn" data-magnetic>+</button>
-            </div>
-          </div>
-        </article>
+        <!-- Product cards rendered by product.js -->
       </div>
     </section>
 
@@ -299,9 +224,9 @@
     <section class="experience" id="experience">
       <div class="exp-sticky">
         <div class="exp-bg">
-          <div class="exp-layer exp-layer-1" style="background-image:url('https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1600&q=80')"></div>
-          <div class="exp-layer exp-layer-2" style="background-image:url('https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=1600&q=80')"></div>
-          <div class="exp-layer exp-layer-3" style="background-image:url('https://images.unsplash.com/photo-1579338559194-a162b915ed09?w=1600&q=80')"></div>
+          <div class="exp-layer exp-layer-1" style="background-image:url('assets/lifestyle_1.png')"></div>
+          <div class="exp-layer exp-layer-2" style="background-image:url('assets/lifestyle_2.png')"></div>
+          <div class="exp-layer exp-layer-3" style="background-image:url('assets/lifestyle_3.png')"></div>
           <div class="exp-overlay"></div>
         </div>
 
@@ -321,39 +246,42 @@
         </div>
 
         <div class="exp-float-shoes">
-          <img class="float-shoe fs1" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="" />
-          <img class="float-shoe fs2" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80" alt="" />
-          <img class="float-shoe fs3" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80" alt="" />
+          <img class="float-shoe fs1" src="assets/pulse_crimson.png" alt="" />
+          <img class="float-shoe fs2" src="assets/aero_cyan.png" alt="" />
+          <img class="float-shoe fs3" src="assets/void_violet.png" alt="" />
         </div>
       </div>
     </section>
 
-    <!-- 3D ROTATE SHOWCASE -->
+    <!-- 3D WEBGL SHOWCASE -->
     <section class="showcase" id="showcase">
       <div class="showcase-left">
-        <span class="section-tag">03 — 360° View</span>
+        <span class="section-tag">03 — WebGL 360°</span>
         <h2 class="section-title">
           <span class="reveal-text">SPIN THE</span>
           <span class="reveal-text accent">SILHOUETTE</span>
         </h2>
-        <p class="section-desc">Drag to orbit. Every angle reveals engineered detail — from sole geometry to upper mesh.</p>
+        <p class="section-desc">Real-time Three.js model. Drag to orbit. Color-sync recolors the mesh with your active stride.</p>
         <ul class="feature-list">
           <li><span class="fi">01</span> Reactive foam midsole</li>
           <li><span class="fi">02</span> Breath-knit upper</li>
           <li><span class="fi">03</span> Anti-slip orbital outsole</li>
-          <li><span class="fi">04</span> Color-sync LED optional</li>
+          <li><span class="fi">04</span> Color-sync material system</li>
         </ul>
+        <div class="webgl-swatches" id="webglSwatches"></div>
       </div>
       <div class="showcase-right">
-        <div class="orbit-3d" id="orbit3d">
+        <div class="webgl-stage" id="webglStage">
+          <canvas id="shoeCanvas"></canvas>
           <div class="orbit-platform"></div>
-          <div class="orbit-shoe" id="orbitShoe">
-            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800&q=80" alt="360 shoe" id="orbitImg" />
-          </div>
           <div class="orbit-ring r1"></div>
           <div class="orbit-ring r2"></div>
           <div class="orbit-ring r3"></div>
-          <div class="orbit-hint">DRAG TO ROTATE</div>
+          <div class="orbit-hint">DRAG TO ORBIT · SCROLL TO ZOOM</div>
+          <div class="webgl-fallback" id="webglFallback" hidden>
+            <p>WebGL unavailable — showing image fallback</p>
+            <img src="assets/pulse_crimson.png" alt="Shoe" />
+          </div>
         </div>
       </div>
     </section>
@@ -370,27 +298,27 @@
       <div class="drops-track-wrap">
         <div class="drops-track" id="dropsTrack">
           <div class="drop-card" data-color="#ff2d55">
-            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&q=80" alt="Drop 1" />
+            <img src="assets/pulse_crimson.png" alt="Drop 1" />
             <div class="drop-meta"><h3>Velocity Pack</h3><span>Limited · 500 pairs</span></div>
           </div>
           <div class="drop-card" data-color="#00d4ff">
-            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80" alt="Drop 2" />
+            <img src="assets/aero_cyan.png" alt="Drop 2" />
             <div class="drop-meta"><h3>City Sync</h3><span>Urban Series</span></div>
           </div>
           <div class="drop-card" data-color="#a855f7">
-            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=800&q=80" alt="Drop 3" />
+            <img src="assets/void_violet.png" alt="Drop 3" />
             <div class="drop-meta"><h3>Night Mode</h3><span>Reflective Tech</span></div>
           </div>
           <div class="drop-card" data-color="#22c55e">
-            <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=800&q=80" alt="Drop 4" />
+            <img src="assets/forest_flux.png" alt="Drop 4" />
             <div class="drop-meta"><h3>Trail Core</h3><span>All-Terrain</span></div>
           </div>
           <div class="drop-card" data-color="#f59e0b">
-            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80" alt="Drop 5" />
+            <img src="assets/solar_gold.png" alt="Drop 5" />
             <div class="drop-meta"><h3>Gold Rush</h3><span>Premium Leather</span></div>
           </div>
           <div class="drop-card" data-color="#ec4899">
-            <img src="https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&q=80" alt="Drop 6" />
+            <img src="assets/neon_blaze.png" alt="Drop 6" />
             <div class="drop-meta"><h3>Pink Pulse</h3><span>Women's Edit</span></div>
           </div>
         </div>
@@ -402,9 +330,9 @@
       <div class="story-grid">
         <div class="story-visual">
           <div class="story-img-stack">
-            <img class="si si1" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700&q=80" alt="Story 1" />
-            <img class="si si2" src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&q=80" alt="Story 2" />
-            <img class="si si3" src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=700&q=80" alt="Story 3" />
+            <img class="si si1" src="assets/lifestyle_1.png" alt="Story 1" />
+            <img class="si si2" src="assets/lifestyle_2.png" alt="Story 2" />
+            <img class="si si3" src="assets/lifestyle_3.png" alt="Story 3" />
           </div>
         </div>
         <div class="story-copy">
@@ -454,9 +382,9 @@
           </button>
         </form>
         <div class="cta-shoes">
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80" alt="" />
-          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=300&q=80" alt="" />
-          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=300&q=80" alt="" />
+          <img src="assets/pulse_crimson.png" alt="" />
+          <img src="assets/aero_cyan.png" alt="" />
+          <img src="assets/void_violet.png" alt="" />
         </div>
       </div>
     </section>
@@ -475,24 +403,116 @@
         <a href="#cta">Contact</a>
       </div>
       <div class="footer-social">
-        <a href="#" data-magnetic>IG</a>
-        <a href="#" data-magnetic>X</a>
-        <a href="#" data-magnetic>TT</a>
+        <a href="#" data-magnetic aria-label="Instagram">IG</a>
+        <a href="#" data-magnetic aria-label="X (Twitter)">X</a>
+        <a href="#" data-magnetic aria-label="TikTok">TT</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 StrydeSync. All rights reserved.</span>
-      <span>Images via Unsplash</span>
+      <span>Images via AI</span>
     </div>
   </footer>
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
+  <!-- Product Detail Modal -->
+  <div class="pdp" id="pdp" aria-hidden="true">
+    <div class="pdp-backdrop" id="pdpBackdrop"></div>
+    <div class="pdp-panel" role="dialog" aria-modal="true" aria-labelledby="pdpTitle">
+      <button class="pdp-close" id="pdpClose" aria-label="Close" data-magnetic>×</button>
+      <div class="pdp-grid">
+        <div class="pdp-gallery">
+          <div class="pdp-main-img-wrap">
+            <div class="pdp-glow"></div>
+            <img id="pdpImage" src="" alt="" />
+          </div>
+          <div class="pdp-thumbs" id="pdpThumbs"></div>
+        </div>
+        <div class="pdp-info">
+          <span class="pdp-tag" id="pdpTag">Performance</span>
+          <h2 id="pdpTitle">Product</h2>
+          <div class="pdp-price" id="pdpPrice">$0</div>
+          <p class="pdp-desc" id="pdpDesc"></p>
+          <div class="pdp-block">
+            <span class="pdp-label">Color</span>
+            <div class="pdp-colors" id="pdpColors"></div>
+          </div>
+          <div class="pdp-block">
+            <span class="pdp-label">Size</span>
+            <div class="pdp-sizes" id="pdpSizes"></div>
+          </div>
+          <div class="pdp-actions">
+            <div class="qty" id="pdpQty">
+              <button type="button" data-qty="-1" aria-label="Decrease">−</button>
+              <span id="pdpQtyVal">1</span>
+              <button type="button" data-qty="1" aria-label="Increase">+</button>
+            </div>
+            <button class="btn-primary pdp-add" id="pdpAdd" data-magnetic data-cursor="ADD">
+              <span>Add to Bag</span>
+              <div class="btn-glow"></div>
+            </button>
+          </div>
+          <ul class="pdp-specs" id="pdpSpecs"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <h2 id="cartTitle">Your Bag</h2>
+        <button class="cart-close" id="cartClose" aria-label="Close cart" data-magnetic>×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <p>Your bag is empty.</p>
+        <button class="btn-primary" id="cartShop" data-magnetic>
+          <span>Shop Collection</span>
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="cart-row muted">
+          <span>Shipping</span>
+          <span>Calculated at checkout</span>
+        </div>
+        <button class="btn-primary cart-checkout" id="cartCheckout" data-magnetic data-cursor="PAY">
+          <span>Checkout</span>
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout success overlay -->
+  <div class="checkout-success" id="checkoutSuccess" hidden>
+    <div class="checkout-card">
+      <div class="checkout-check">✓</div>
+      <h3>Order locked in</h3>
+      <p>Thanks for striding with us. Confirmation sent to your inbox.</p>
+      <button class="btn-primary" id="checkoutDone" data-magnetic><span>Keep Exploring</span><div class="btn-glow"></div></button>
+    </div>
+  </div>
+
   <!-- GSAP + plugins via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="catalog.js"></script>
+  <script src="sound.js"></script>
+  <script src="cart.js"></script>
+  <script src="product.js"></script>
+  <script src="shoe3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -13,38 +13,24 @@
     isLoaded: false,
   };
 
-  const shoes = [
-    {
-      color: "#ff2d55",
-      name: "Pulse Crimson",
-      price: "$189",
-      img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80",
-    },
-    {
-      color: "#00d4ff",
-      name: "Aero Cyan",
-      price: "$210",
-      img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=900&q=80",
-    },
-    {
-      color: "#a855f7",
-      name: "Void Violet",
-      price: "$199",
-      img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900&q=80",
-    },
-    {
-      color: "#22c55e",
-      name: "Forest Flux",
-      price: "$175",
-      img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900&q=80",
-    },
-    {
-      color: "#f59e0b",
-      name: "Solar Gold",
-      price: "$225",
-      img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80",
-    },
-  ];
+  const shoes = (window.StrydeCatalog || []).slice(0, 5).map((p) => ({
+    color: p.color,
+    name: p.name,
+    price: `$${p.price}`,
+    img: p.images[0],
+    id: p.id,
+  }));
+
+  // Fallback if catalog not loaded
+  if (!shoes.length) {
+    shoes.push(
+      { color: "#ff2d55", name: "Pulse Crimson", price: "$189", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80" },
+      { color: "#00d4ff", name: "Aero Cyan", price: "$210", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=900&q=80" },
+      { color: "#a855f7", name: "Void Violet", price: "$199", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900&q=80" },
+      { color: "#22c55e", name: "Forest Flux", price: "$175", img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900&q=80" },
+      { color: "#f59e0b", name: "Solar Gold", price: "$225", img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80" }
+    );
+  }
 
   // ---------- Utils ----------
   function hexToRgb(hex) {
@@ -60,8 +46,9 @@
     return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
   }
 
-  function setAccent(color, { toastMsg } = {}) {
+  function setAccent(color, { toastMsg, silent } = {}) {
     if (!color) return;
+    const changed = state.accent !== color;
     state.accent = color;
     state.accentRgb = hexToRgb(color);
     const root = document.documentElement;
@@ -76,8 +63,15 @@
       el.classList.toggle("active", el.dataset.color === color);
     });
 
+    // WebGL shoe color sync
+    window.StrydeShoe3D?.setColor?.(color);
+
+    // Rim light if present
     if (toastMsg) showToast(toastMsg);
   }
+
+  // Expose for modules (showToast assigned after declaration)
+  window.setAccent = setAccent;
 
   function lighten(hex, percent) {
     const h = hex.replace("#", "");
@@ -105,6 +99,7 @@
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
   }
+  window.showToast = showToast;
 
   // ---------- Loader ----------
   function runLoader() {
@@ -162,7 +157,7 @@
       );
   }
 
-  // ---------- Custom Cursor ----------
+  // ---------- Custom Cursor (delegated for dynamic UI) ----------
   function initCursor() {
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
@@ -174,6 +169,9 @@
       my = 0,
       cx = 0,
       cy = 0;
+
+    const hoverSel =
+      "a, button, .product-card, .drop-card, .strip-item, .stage-dot, .webgl-stage, .webgl-swatch, .pdp-swatch, .pdp-size, .pdp-thumb, .cart-line-remove, .shoe-card";
 
     window.addEventListener("mousemove", (e) => {
       mx = e.clientX;
@@ -188,40 +186,54 @@
     };
     loop();
 
-    document.querySelectorAll("a, button, .product-card, .drop-card, .strip-item, .stage-dot, .orbit-3d").forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        cursor.classList.add("is-hover");
-        const t = el.dataset.cursor || "";
-        if (label) label.textContent = t;
-      });
-      el.addEventListener("mouseleave", () => {
-        cursor.classList.remove("is-hover");
-        if (label) label.textContent = "";
-      });
+    document.addEventListener("mouseover", (e) => {
+      const el = e.target.closest(hoverSel);
+      if (!el) return;
+      cursor.classList.add("is-hover");
+      if (label) label.textContent = el.dataset.cursor || "";
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const el = e.target.closest(hoverSel);
+      if (!el) return;
+      const to = e.relatedTarget;
+      if (to && el.contains(to)) return;
+      // still over another hover target?
+      if (to && to.closest && to.closest(hoverSel)) {
+        const next = to.closest(hoverSel);
+        if (label) label.textContent = next.dataset.cursor || "";
+        return;
+      }
+      cursor.classList.remove("is-hover");
+      if (label) label.textContent = "";
     });
 
     window.addEventListener("mousedown", () => cursor.classList.add("is-click"));
     window.addEventListener("mouseup", () => cursor.classList.remove("is-click"));
   }
 
-  // ---------- Magnetic buttons ----------
+  // ---------- Magnetic buttons (delegated) ----------
   function initMagnetic() {
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    document.querySelectorAll("[data-magnetic]").forEach((el) => {
-      el.addEventListener("mousemove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        el.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
-      });
-      el.addEventListener("mouseleave", () => {
-        el.style.transform = "";
-        el.style.transition = "transform 0.5s cubic-bezier(0.16,1,0.3,1)";
-        setTimeout(() => {
-          el.style.transition = "";
-        }, 500);
-      });
+    document.addEventListener("mousemove", (e) => {
+      const el = e.target.closest("[data-magnetic]");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      el.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const el = e.target.closest("[data-magnetic]");
+      if (!el) return;
+      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+      el.style.transform = "";
+      el.style.transition = "transform 0.5s cubic-bezier(0.16,1,0.3,1)";
+      setTimeout(() => {
+        el.style.transition = "";
+      }, 500);
     });
   }
 
@@ -289,6 +301,7 @@
       if (priceEl) priceEl.textContent = shoe.price;
 
       setAccent(shoe.color);
+      window.StrydeSound?.colorSync?.();
 
       // Animate active shoe
       const active = cards[state.shoeIndex];
@@ -301,8 +314,14 @@
       }
     }
 
-    prev?.addEventListener("click", () => goTo(state.shoeIndex - 1));
-    next?.addEventListener("click", () => goTo(state.shoeIndex + 1));
+    prev?.addEventListener("click", () => {
+      window.StrydeSound?.click?.();
+      goTo(state.shoeIndex - 1);
+    });
+    next?.addEventListener("click", () => {
+      window.StrydeSound?.click?.();
+      goTo(state.shoeIndex + 1);
+    });
 
     // Auto-rotate
     let auto = setInterval(() => goTo(state.shoeIndex + 1), 5000);
@@ -317,6 +336,17 @@
       if (e.key === "ArrowLeft") goTo(state.shoeIndex - 1);
       if (e.key === "ArrowRight") goTo(state.shoeIndex + 1);
     });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    stage?.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stage?.addEventListener("touchend", (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 50) goTo(state.shoeIndex + 1);
+      if (touchEndX > touchStartX + 50) goTo(state.shoeIndex - 1);
+    }, { passive: true });
 
     // 3D tilt on active shoe
     const orbit = document.getElementById("stageOrbit");
@@ -343,6 +373,7 @@
       item.addEventListener("click", () => {
         const color = item.dataset.color;
         setAccent(color, { toastMsg: `Color synced · ${item.querySelector("span")?.textContent || ""}` });
+        window.StrydeSound?.colorSync?.();
 
         // Jump hero shoe to matching color if possible
         const match = shoes.findIndex((s) => s.color === color);
@@ -377,130 +408,81 @@
 
   // ---------- Product cards color + 3D tilt ----------
   function initProductCards() {
-    document.querySelectorAll(".product-card").forEach((card) => {
-      const color = card.dataset.color;
+    const grid = document.getElementById("collectionGrid");
+    if (!grid) return;
 
-      card.addEventListener("mouseenter", () => {
-        if (color) setAccent(color);
-      });
+    // Event delegation for dynamically rendered cards
+    grid.addEventListener("mouseover", (e) => {
+      const card = e.target.closest(".product-card");
+      if (card?.dataset.color) setAccent(card.dataset.color, { silent: true });
+    });
 
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-6px)`;
-      });
+    grid.addEventListener("mousemove", (e) => {
+      const card = e.target.closest(".product-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-6px)`;
+    });
 
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-
-      card.querySelector(".add-btn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const name = card.querySelector("h3")?.textContent || "Item";
-        showToast(`Added ${name} to bag`);
-        if (typeof gsap !== "undefined") {
-          gsap.fromTo(
-            e.currentTarget,
-            { scale: 1 },
-            { scale: 1.3, duration: 0.15, yoyo: true, repeat: 1 }
-          );
-        }
+    grid.addEventListener("mouseleave", () => {
+      grid.querySelectorAll(".product-card").forEach((c) => {
+        c.style.transform = "";
       });
     });
+
+    grid.addEventListener(
+      "mouseout",
+      (e) => {
+        const card = e.target.closest(".product-card");
+        if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+      },
+      true
+    );
 
     // Drop cards
     document.querySelectorAll(".drop-card").forEach((card) => {
       card.addEventListener("mouseenter", () => {
-        if (card.dataset.color) setAccent(card.dataset.color);
+        if (card.dataset.color) setAccent(card.dataset.color, { silent: true });
       });
     });
   }
 
-  // ---------- 3D Orbit drag ----------
-  function initOrbit3D() {
-    const stage = document.getElementById("orbit3d");
-    const shoe = document.getElementById("orbitShoe");
-    if (!stage || !shoe) return;
+  // ---------- Sound toggle ----------
+  function initSound() {
+    const sound = window.StrydeSound;
+    if (!sound) return;
+    const enabled = sound.restore();
+    updateSoundUI(enabled);
 
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    let rotY = -15;
-    let rotX = 5;
-    let velY = 0;
-    let velX = 0;
-    let raf;
+    const btn = document.getElementById("soundToggle");
+    btn?.addEventListener("click", () => {
+      sound.unlock();
+      const on = sound.toggle();
+      updateSoundUI(on);
+      if (on) sound.click();
+      showToast(on ? "Sound on — kinetic audio live" : "Sound muted");
+    });
 
-    const apply = () => {
-      shoe.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+    // Unlock audio on first gesture
+    const unlock = () => {
+      sound.unlock();
+      window.removeEventListener("pointerdown", unlock);
     };
+    window.addEventListener("pointerdown", unlock, { once: true });
+  }
 
-    const inertia = () => {
-      if (dragging) return;
-      rotY += velY;
-      rotX += velX;
-      rotX = Math.max(-35, Math.min(35, rotX));
-      velY *= 0.95;
-      velX *= 0.95;
-      apply();
-      if (Math.abs(velY) > 0.05 || Math.abs(velX) > 0.05) {
-        raf = requestAnimationFrame(inertia);
-      }
-    };
-
-    const start = (x, y) => {
-      dragging = true;
-      stage.classList.add("is-dragging");
-      lastX = x;
-      lastY = y;
-      cancelAnimationFrame(raf);
-      const img = shoe.querySelector("img");
-      if (img) img.style.animation = "none";
-    };
-
-    const move = (x, y) => {
-      if (!dragging) return;
-      const dx = x - lastX;
-      const dy = y - lastY;
-      rotY += dx * 0.45;
-      rotX -= dy * 0.3;
-      rotX = Math.max(-35, Math.min(35, rotX));
-      velY = dx * 0.2;
-      velX = -dy * 0.12;
-      lastX = x;
-      lastY = y;
-      apply();
-    };
-
-    const end = () => {
-      if (!dragging) return;
-      dragging = false;
-      stage.classList.remove("is-dragging");
-      raf = requestAnimationFrame(inertia);
-    };
-
-    stage.addEventListener("mousedown", (e) => start(e.clientX, e.clientY));
-    window.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
-    window.addEventListener("mouseup", end);
-
-    stage.addEventListener(
-      "touchstart",
-      (e) => {
-        const t = e.touches[0];
-        start(t.clientX, t.clientY);
-      },
-      { passive: true }
-    );
-    stage.addEventListener(
-      "touchmove",
-      (e) => {
-        const t = e.touches[0];
-        move(t.clientX, t.clientY);
-      },
-      { passive: true }
-    );
-    stage.addEventListener("touchend", end);
+  function updateSoundUI(on) {
+    const btn = document.getElementById("soundToggle");
+    if (!btn) return;
+    btn.classList.toggle("is-on", on);
+    btn.title = on ? "Sound (on)" : "Sound (off)";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    const onIcon = btn.querySelector(".icon-sound-on");
+    const offIcon = btn.querySelector(".icon-sound-off");
+    if (onIcon) onIcon.hidden = !on;
+    if (offIcon) offIcon.hidden = on;
   }
 
   // ---------- Smooth scroll (Lenis) + GSAP ----------
@@ -746,7 +728,7 @@
     });
 
     // Showcase entrance
-    gsap.from(".orbit-3d", {
+    gsap.from(".webgl-stage", {
       scrollTrigger: {
         trigger: ".showcase",
         start: "top 70%",
@@ -811,27 +793,54 @@
       e.preventDefault();
       const input = e.target.querySelector("input");
       if (input?.value) {
+        window.StrydeSound?.success?.();
         showToast("You're on the list. Stay ready.");
         input.value = "";
       }
     });
   }
 
+  // ---------- Drop cards → PDP ----------
+  function initDrops() {
+    const catalog = window.StrydeCatalog || [];
+    document.querySelectorAll(".drop-card").forEach((card, i) => {
+      const product = catalog[i];
+      if (product) {
+        card.dataset.id = product.id;
+        card.dataset.cursor = "VIEW";
+      }
+      card.addEventListener("click", () => {
+        if (!card.dataset.id) return;
+        window.StrydeSound?.click?.();
+        window.StrydeProduct?.open?.(card.dataset.id);
+      });
+    });
+  }
+
   // ---------- Boot ----------
   async function boot() {
     setAccent("#ff2d55");
+    initSound();
+    window.StrydeCartUI?.init?.();
+    window.StrydeProduct?.init?.();
     initCursor();
     initMagnetic();
     initParticles();
     initShoeCarousel();
     initColorStrip();
     initProductCards();
-    initOrbit3D();
+    initDrops();
     initNav();
     initForm();
 
     await runLoader();
     initScroll();
+    // Init WebGL after layout is ready
+    requestAnimationFrame(() => {
+      window.StrydeShoe3D?.init?.();
+      window.StrydeShoe3D?.setColor?.(state.accent);
+      window.dispatchEvent(new Event("resize"));
+    });
   }
 
   if (document.readyState === "loading") {
