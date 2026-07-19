@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrydeSync — Move Beyond Limits</title>
+  <meta name="description" content="StrydeSync — premium sneakers, shoes & footwear engineered for motion. Experience color-reactive design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <span class="cursor-label"></span>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-word">STRYDE</span><span class="loader-accent">SYNC</span>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-progress" id="loaderProgress"></div>
+      </div>
+      <div class="loader-count" id="loaderCount">0%</div>
+    </div>
+    <div class="loader-blocks">
+      <div class="loader-block"></div>
+      <div class="loader-block"></div>
+      <div class="loader-block"></div>
+      <div class="loader-block"></div>
+    </div>
+  </div>
+
+  <!-- Ambient blobs that shift with shoe color -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="noise"></div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-logo" data-magnetic>
+      <span class="logo-mark">S</span>
+      <span class="logo-text">Stryde<span>Sync</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#collection" data-magnetic>Collection</a>
+      <a href="#experience" data-magnetic>Experience</a>
+      <a href="#drops" data-magnetic>Drops</a>
+      <a href="#story" data-magnetic>Story</a>
+    </nav>
+    <button class="nav-cta" data-magnetic data-cursor="SHOP">
+      <span>Shop Now</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-video">
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>STRYDE · SYNC · MOTION · FLOW · STRYDE · SYNC · MOTION · FLOW ·</span>
+            <span>STRYDE · SYNC · MOTION · FLOW · STRYDE · SYNC · MOTION · FLOW ·</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          NEW DROP · SS26
+        </div>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">MOVE</span></span>
+          <span class="line"><span class="word">BEYOND</span></span>
+          <span class="line accent-line"><span class="word">LIMITS</span></span>
+        </h1>
+        <p class="hero-sub">
+          Footwear engineered for the ones who refuse to stand still.
+          Color-reactive design. Kinetic materials. Pure stride energy.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn-primary" data-magnetic data-cursor="EXPLORE">
+            <span>Explore Collection</span>
+            <div class="btn-glow"></div>
+          </a>
+          <a href="#experience" class="btn-ghost" data-magnetic data-cursor="WATCH">
+            <span class="play-icon"></span>
+            Watch Film
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Shoe Stage -->
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-orbit" id="stageOrbit">
+          <div class="shoe-card active" data-index="0" data-color="#ff2d55" data-name="Pulse Crimson" data-price="$189">
+            <div class="shoe-glow"></div>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80" alt="Pulse Crimson sneakers" draggable="false" />
+          </div>
+          <div class="shoe-card" data-index="1" data-color="#00d4ff" data-name="Aero Cyan" data-price="$210">
+            <div class="shoe-glow"></div>
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=900&q=80" alt="Aero Cyan sneakers" draggable="false" />
+          </div>
+          <div class="shoe-card" data-index="2" data-color="#a855f7" data-name="Void Violet" data-price="$199">
+            <div class="shoe-glow"></div>
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900&q=80" alt="Void Violet sneakers" draggable="false" />
+          </div>
+          <div class="shoe-card" data-index="3" data-color="#22c55e" data-name="Forest Flux" data-price="$175">
+            <div class="shoe-glow"></div>
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900&q=80" alt="Forest Flux sneakers" draggable="false" />
+          </div>
+          <div class="shoe-card" data-index="4" data-color="#f59e0b" data-name="Solar Gold" data-price="$225">
+            <div class="shoe-glow"></div>
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80" alt="Solar Gold sneakers" draggable="false" />
+          </div>
+        </div>
+
+        <div class="stage-meta">
+          <div class="stage-name" id="stageName">Pulse Crimson</div>
+          <div class="stage-price" id="stagePrice">$189</div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="stage-btn" id="stagePrev" data-magnetic aria-label="Previous">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4L6 10l6 6" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <div class="stage-dots" id="stageDots"></div>
+          <button class="stage-btn" id="stageNext" data-magnetic aria-label="Next">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        </div>
+
+        <!-- Floating particles -->
+        <div class="particles" id="particles"></div>
+      </div>
+
+      <div class="hero-scroll">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"><div class="scroll-thumb"></div></div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>120K+</strong><span>Athletes</span></div>
+        <div class="stat"><strong>48</strong><span>Countries</span></div>
+        <div class="stat"><strong>4.9</strong><span>Rating</span></div>
+      </div>
+    </section>
+
+    <!-- COLOR STRIP -->
+    <section class="color-strip" id="colorStrip">
+      <div class="strip-inner">
+        <div class="strip-item" data-color="#ff2d55">
+          <div class="strip-swatch" style="--c:#ff2d55"></div>
+          <span>Crimson</span>
+        </div>
+        <div class="strip-item" data-color="#00d4ff">
+          <div class="strip-swatch" style="--c:#00d4ff"></div>
+          <span>Cyan</span>
+        </div>
+        <div class="strip-item" data-color="#a855f7">
+          <div class="strip-swatch" style="--c:#a855f7"></div>
+          <span>Violet</span>
+        </div>
+        <div class="strip-item" data-color="#22c55e">
+          <div class="strip-swatch" style="--c:#22c55e"></div>
+          <span>Forest</span>
+        </div>
+        <div class="strip-item" data-color="#f59e0b">
+          <div class="strip-swatch" style="--c:#f59e0b"></div>
+          <span>Solar</span>
+        </div>
+      </div>
+      <p class="strip-hint">Click a color — the whole experience shifts</p>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="collection" id="collection">
+      <div class="section-head">
+        <span class="section-tag">01 — Collection</span>
+        <h2 class="section-title">
+          <span class="reveal-text">CURATED</span>
+          <span class="reveal-text accent">STRIDES</span>
+        </h2>
+        <p class="section-desc">Each pair is a kinetic sculpture. Hover to feel the energy. Click to sync your world.</p>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid">
+        <!-- cards injected / static for reliability -->
+        <article class="product-card" data-color="#ff2d55" data-cursor="VIEW">
+          <div class="product-visual">
+            <div class="product-glow"></div>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=80" alt="Pulse Crimson" />
+            <div class="product-badge">HOT</div>
+          </div>
+          <div class="product-info">
+            <h3>Pulse Crimson</h3>
+            <p>Performance Runner</p>
+            <div class="product-footer">
+              <span class="price">$189</span>
+              <button class="add-btn" data-magnetic>+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-color="#00d4ff" data-cursor="VIEW">
+          <div class="product-visual">
+            <div class="product-glow"></div>
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=700&q=80" alt="Aero Cyan" />
+          </div>
+          <div class="product-info">
+            <h3>Aero Cyan</h3>
+            <p>Street Kinetic</p>
+            <div class="product-footer">
+              <span class="price">$210</span>
+              <button class="add-btn" data-magnetic>+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card tall" data-color="#a855f7" data-cursor="VIEW">
+          <div class="product-visual">
+            <div class="product-glow"></div>
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=700&q=80" alt="Void Violet" />
+            <div class="product-badge new">NEW</div>
+          </div>
+          <div class="product-info">
+            <h3>Void Violet</h3>
+            <p>Limited Edition</p>
+            <div class="product-footer">
+              <span class="price">$199</span>
+              <button class="add-btn" data-magnetic>+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-color="#22c55e" data-cursor="VIEW">
+          <div class="product-visual">
+            <div class="product-glow"></div>
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700&q=80" alt="Forest Flux" />
+          </div>
+          <div class="product-info">
+            <h3>Forest Flux</h3>
+            <p>Trail Sync</p>
+            <div class="product-footer">
+              <span class="price">$175</span>
+              <button class="add-btn" data-magnetic>+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-color="#f59e0b" data-cursor="VIEW">
+          <div class="product-visual">
+            <div class="product-glow"></div>
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=700&q=80" alt="Solar Gold" />
+          </div>
+          <div class="product-info">
+            <h3>Solar Gold</h3>
+            <p>Lifestyle Pro</p>
+            <div class="product-footer">
+              <span class="price">$225</span>
+              <button class="add-btn" data-magnetic>+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-color="#ec4899" data-cursor="VIEW">
+          <div class="product-visual">
+            <div class="product-glow"></div>
+            <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=700&q=80" alt="Neon Blaze" />
+            <div class="product-badge">RARE</div>
+          </div>
+          <div class="product-info">
+            <h3>Neon Blaze</h3>
+            <p>Court Elite</p>
+            <div class="product-footer">
+              <span class="price">$245</span>
+              <button class="add-btn" data-magnetic>+</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / FILM-LIKE MOTION -->
+    <section class="experience" id="experience">
+      <div class="exp-sticky">
+        <div class="exp-bg">
+          <div class="exp-layer exp-layer-1" style="background-image:url('https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1600&q=80')"></div>
+          <div class="exp-layer exp-layer-2" style="background-image:url('https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=1600&q=80')"></div>
+          <div class="exp-layer exp-layer-3" style="background-image:url('https://images.unsplash.com/photo-1579338559194-a162b915ed09?w=1600&q=80')"></div>
+          <div class="exp-overlay"></div>
+        </div>
+
+        <div class="exp-content">
+          <span class="section-tag light">02 — Experience</span>
+          <h2 class="exp-title">
+            <span class="exp-line">FEEL THE</span>
+            <span class="exp-line big">VELOCITY</span>
+          </h2>
+          <p class="exp-copy">
+            Scroll through a kinetic film of motion, material, and color.
+            Every frame is tuned to your stride.
+          </p>
+          <div class="exp-progress">
+            <div class="exp-bar" id="expBar"></div>
+          </div>
+        </div>
+
+        <div class="exp-float-shoes">
+          <img class="float-shoe fs1" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="" />
+          <img class="float-shoe fs2" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80" alt="" />
+          <img class="float-shoe fs3" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D ROTATE SHOWCASE -->
+    <section class="showcase" id="showcase">
+      <div class="showcase-left">
+        <span class="section-tag">03 — 360° View</span>
+        <h2 class="section-title">
+          <span class="reveal-text">SPIN THE</span>
+          <span class="reveal-text accent">SILHOUETTE</span>
+        </h2>
+        <p class="section-desc">Drag to orbit. Every angle reveals engineered detail — from sole geometry to upper mesh.</p>
+        <ul class="feature-list">
+          <li><span class="fi">01</span> Reactive foam midsole</li>
+          <li><span class="fi">02</span> Breath-knit upper</li>
+          <li><span class="fi">03</span> Anti-slip orbital outsole</li>
+          <li><span class="fi">04</span> Color-sync LED optional</li>
+        </ul>
+      </div>
+      <div class="showcase-right">
+        <div class="orbit-3d" id="orbit3d">
+          <div class="orbit-platform"></div>
+          <div class="orbit-shoe" id="orbitShoe">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800&q=80" alt="360 shoe" id="orbitImg" />
+          </div>
+          <div class="orbit-ring r1"></div>
+          <div class="orbit-ring r2"></div>
+          <div class="orbit-ring r3"></div>
+          <div class="orbit-hint">DRAG TO ROTATE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DROPS / HORIZONTAL SCROLL -->
+    <section class="drops" id="drops">
+      <div class="drops-header">
+        <span class="section-tag">04 — Latest Drops</span>
+        <h2 class="section-title">
+          <span class="reveal-text">HORIZONTAL</span>
+          <span class="reveal-text accent">VELOCITY</span>
+        </h2>
+      </div>
+      <div class="drops-track-wrap">
+        <div class="drops-track" id="dropsTrack">
+          <div class="drop-card" data-color="#ff2d55">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&q=80" alt="Drop 1" />
+            <div class="drop-meta"><h3>Velocity Pack</h3><span>Limited · 500 pairs</span></div>
+          </div>
+          <div class="drop-card" data-color="#00d4ff">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80" alt="Drop 2" />
+            <div class="drop-meta"><h3>City Sync</h3><span>Urban Series</span></div>
+          </div>
+          <div class="drop-card" data-color="#a855f7">
+            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=800&q=80" alt="Drop 3" />
+            <div class="drop-meta"><h3>Night Mode</h3><span>Reflective Tech</span></div>
+          </div>
+          <div class="drop-card" data-color="#22c55e">
+            <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=800&q=80" alt="Drop 4" />
+            <div class="drop-meta"><h3>Trail Core</h3><span>All-Terrain</span></div>
+          </div>
+          <div class="drop-card" data-color="#f59e0b">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80" alt="Drop 5" />
+            <div class="drop-meta"><h3>Gold Rush</h3><span>Premium Leather</span></div>
+          </div>
+          <div class="drop-card" data-color="#ec4899">
+            <img src="https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&q=80" alt="Drop 6" />
+            <div class="drop-meta"><h3>Pink Pulse</h3><span>Women's Edit</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY / MANIFESTO -->
+    <section class="story" id="story">
+      <div class="story-grid">
+        <div class="story-visual">
+          <div class="story-img-stack">
+            <img class="si si1" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700&q=80" alt="Story 1" />
+            <img class="si si2" src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&q=80" alt="Story 2" />
+            <img class="si si3" src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=700&q=80" alt="Story 3" />
+          </div>
+        </div>
+        <div class="story-copy">
+          <span class="section-tag">05 — Manifesto</span>
+          <h2 class="story-title">
+            WE DON'T JUST<br />
+            <span class="accent">MAKE SHOES.</span><br />
+            WE SYNC MOTION.
+          </h2>
+          <p>
+            StrydeSync was born from a simple obsession: every step should feel like a system.
+            From marathon asphalt to midnight sidewalks, our footwear adapts — materials that breathe,
+            colors that pulse, silhouettes that refuse to be ordinary.
+          </p>
+          <p>
+            This is not hype. This is engineering dressed as culture.
+          </p>
+          <a href="#hero" class="btn-primary" data-magnetic data-cursor="JOIN">
+            <span>Join the Stride</span>
+            <div class="btn-glow"></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE BAND -->
+    <section class="band" aria-hidden="true">
+      <div class="band-track">
+        <span>STRYDESYNC ★ PREMIUM FOOTWEAR ★ KINETIC DESIGN ★ COLOR SYNC ★ STRYDESYNC ★ PREMIUM FOOTWEAR ★ KINETIC DESIGN ★ COLOR SYNC ★</span>
+        <span>STRYDESYNC ★ PREMIUM FOOTWEAR ★ KINETIC DESIGN ★ COLOR SYNC ★ STRYDESYNC ★ PREMIUM FOOTWEAR ★ KINETIC DESIGN ★ COLOR SYNC ★</span>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="final-cta" id="cta">
+      <div class="cta-inner">
+        <h2 class="cta-title">
+          <span>READY TO</span>
+          <span class="accent">STRYDE?</span>
+        </h2>
+        <p>Drop your email. Get early access to color-sync drops before the world does.</p>
+        <form class="cta-form" id="ctaForm" onsubmit="return false;">
+          <input type="email" placeholder="you@email.com" required />
+          <button type="submit" class="btn-primary" data-magnetic data-cursor="GO">
+            <span>Get Access</span>
+            <div class="btn-glow"></div>
+          </button>
+        </form>
+        <div class="cta-shoes">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80" alt="" />
+          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=300&q=80" alt="" />
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=300&q=80" alt="" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-mark">S</span>
+        <span>StrydeSync</span>
+      </div>
+      <div class="footer-links">
+        <a href="#collection">Shop</a>
+        <a href="#story">About</a>
+        <a href="#drops">Drops</a>
+        <a href="#cta">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" data-magnetic>IG</a>
+        <a href="#" data-magnetic>X</a>
+        <a href="#" data-magnetic>TT</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 StrydeSync. All rights reserved.</span>
+      <span>Images via Unsplash</span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- GSAP + plugins via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
